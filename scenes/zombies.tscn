@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cb42wnp0bck8l"]
+
+[node name="zombies" type="Node3D"]
+
+[node name="rig" type="Node3D" parent="."]
+
+[node name="zombie" type="Node3D" parent="rig"]
