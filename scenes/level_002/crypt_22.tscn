@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://bppovxo5jfs36"]
+
+[ext_resource type="PackedScene" uid="uid://bjvuj4ddvf5ns" path="res://models/map_002/crypt.glb" id="1_ddsv0"]
+
+[node name="crypt2" instance=ExtResource("1_ddsv0")]

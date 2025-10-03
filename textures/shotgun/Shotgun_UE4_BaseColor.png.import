@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjrjoc7povm7t"
-path.s3tc="res://.godot/imported/Shotgun_UE4_OcclusionRoughnessMetallic.png-d7b9b17ff068d29540d065f14c3e03f6.s3tc.ctex"
+uid="uid://dv7sb04g0ba5d"
+path.s3tc="res://.godot/imported/Shotgun_UE4_BaseColor.png-612c9311597db86eb6a5da3f4b359397.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://textures/Shotgun_UE4_OcclusionRoughnessMetallic.png"
-dest_files=["res://.godot/imported/Shotgun_UE4_OcclusionRoughnessMetallic.png-d7b9b17ff068d29540d065f14c3e03f6.s3tc.ctex"]
+source_file="res://textures/shotgun/Shotgun_UE4_BaseColor.png"
+dest_files=["res://.godot/imported/Shotgun_UE4_BaseColor.png-612c9311597db86eb6a5da3f4b359397.s3tc.ctex"]
 
 [params]
 
