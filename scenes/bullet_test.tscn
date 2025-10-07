@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cv441s2gfm8ns"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ysrml"]
+albedo_color = Color(0.74395, 0.0904385, 0.0598233, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_8dvgp"]
+material = SubResource("StandardMaterial3D_ysrml")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.620168, 0, 0, 0, 0.620168, 0, 0, 0, 0.620168, 0, 0, 0)
+mesh = SubResource("SphereMesh_8dvgp")

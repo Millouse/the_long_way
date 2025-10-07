@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://mn4m45hfcn0e"]
+[gd_scene load_steps=10 format=3 uid="uid://dhfhkj6faw7yi"]
 
 [ext_resource type="PackedScene" uid="uid://wkru2lcn1k1o" path="res://controllers/fps_controller.tscn" id="1_bng0x"]
 [ext_resource type="PackedScene" uid="uid://btv0a42cgxt8g" path="res://scenes/WE_test.tscn" id="1_ugnsh"]

@@ -1,12 +1,27 @@
-[gd_scene load_steps=6 format=3 uid="uid://wkru2lcn1k1o"]
+[gd_scene load_steps=8 format=3 uid="uid://wkru2lcn1k1o"]
 
 [ext_resource type="Script" uid="uid://bbon4wv5x3dt4" path="res://controllers/scripts/fps_controller.gd" id="1_gf80s"]
 [ext_resource type="Script" uid="uid://bkg52p4ri2rd7" path="res://controllers/scripts/camera_holder.gd" id="2_ca8e7"]
+[ext_resource type="Shader" uid="uid://c8kjo6138jcr" path="res://controllers/ps1style.gdshader" id="3_t6fw5"]
 [ext_resource type="PackedScene" uid="uid://be30g3w7yawoj" path="res://scenes/view_model.tscn" id="3_xc2pf"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_gf80s"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xc2pf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t6fw5"]
+shader = ExtResource("3_t6fw5")
+shader_parameter/shake = 0.015
+shader_parameter/noiseQuality = 250.0
+shader_parameter/noiseIntensity = 0.001
+shader_parameter/offsetIntensity = 0.0059
+shader_parameter/colorOffsetIntensity = 0.192
+shader_parameter/pixelSize = 312.007
+shader_parameter/grainIntensity = 0.061
+shader_parameter/use_overlay = true
+shader_parameter/use_lens_distortion = true
+shader_parameter/overlay_color = Color(1, 1, 1, 10)
+shader_parameter/lens_distortion_strength = 0.017
 
 [node name="CharacterBody3D" type="CharacterBody3D"]
 script = ExtResource("1_gf80s")
@@ -50,3 +65,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.00137, 0)
 shape = SubResource("CapsuleShape3D_xc2pf")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
+
+[node name="PostProcessRect" type="ColorRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_t6fw5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="fire_gun" from="CameraHolder/Camera3D/SubViewportContainer/SubViewport/view_model_camera" to="." method="_on_view_model_camera_fire_gun"]

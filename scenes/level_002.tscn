@@ -1,8 +1,24 @@
-[gd_scene load_steps=19 format=4 uid="uid://bh61vlkh7bx36"]
+[gd_scene load_steps=22 format=4 uid="uid://doj11imuh4f81"]
 
 [ext_resource type="PackedScene" uid="uid://wkru2lcn1k1o" path="res://controllers/fps_controller.tscn" id="1_460s5"]
 [ext_resource type="PackedScene" uid="uid://btv0a42cgxt8g" path="res://scenes/WE_test.tscn" id="2_x3q6y"]
+[ext_resource type="PackedScene" uid="uid://bkh01tacni1bs" path="res://scenes/spawner_zombies.tscn" id="4_dvs6u"]
 [ext_resource type="Texture2D" uid="uid://bls2b6c31x7qc" path="res://models/map_002/textures/colormap.png" id="4_lo7fj"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_lo7fj"]
+vertices = PackedVector3Array(0.335001, 0.238211, -6.955, -0.0149994, 0.238211, -7.255, -0.115, 0.238211, -7.055, 1.485, 0.238211, -7.305, 1.035, 0.238211, -7.355, 0.934999, 0.238211, -7.105, -0.914999, 0.238211, -7.105, -1.015, 0.238211, -7.355, -1.465, 0.238211, -7.305, -0.315001, 0.238211, -6.955, -27.815, 0.238211, 26.645, 27.835, 0.238211, 26.645, 0.684999, 0.238211, -6.955, -0.664999, 0.238211, -6.955, -1.115, 0.238211, -13.255, -1.015, 0.388211, -13.155, 0.985001, 0.388211, -13.155, 1.085, 0.238211, -13.255, 1.835, 0.238211, -12.505, 1.735, 0.388211, -12.405, 1.735, 0.388211, -8.155, 1.835, 0.238211, -8.055, 27.835, 0.238211, -26.655, -1.815, 0.238211, -8.055, -1.715, 0.388211, -8.155, -1.715, 0.388211, -12.405, -1.815, 0.238211, -12.505, -27.815, 0.238211, -26.655, -1.715, 0.388211, -7.455, -2.55694, 0.238211, -6.355, 1.685, 0.388211, -7.405, -1.815, 0.238211, -12.905, -1.715, 0.388211, -13.105, -2.55694, 0.238211, -13.5421, -1.465, 0.238211, -13.255, 1.485, 0.238211, -13.255, 1.735, 0.388211, -13.105, 1.835, 0.238211, -12.905, 1.835, 0.238211, -7.655, 2.38425, 0.238211, -7.2599, -1.815, 0.238211, -7.655, -1.315, 2.48821, -12.705, -1.315, 2.48821, -7.855, 1.335, 2.48821, -7.855, 1.335, 2.48821, -12.705, 0.451668, 2.98821, -12.705, -0.137222, 3.18821, -12.705, -0.137222, 3.18821, -7.855, 0.451668, 2.98821, -7.855, -0.0189915, 3.23821, -12.0534, -0.0107899, 3.23821, -8.45882, 0.880217, 2.68821, -8.45223, -1.265, 0.238211, -7.855, -0.965, 0.238211, -7.855, -0.914999, 0.238211, -8.055, -1.265, 0.238211, -12.705, 0.885, 0.238211, -8.105, 0.985001, 0.238211, -7.855, 1.285, 0.238211, -7.855, 1.285, 0.238211, -12.705, -0.565001, 0.238211, -8.255, 0.535, 0.238211, -8.255)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(5, 4, 3), PackedInt32Array(8, 7, 6), PackedInt32Array(2, 0, 9), PackedInt32Array(9, 0, 11), PackedInt32Array(9, 11, 10), PackedInt32Array(5, 3, 12), PackedInt32Array(12, 3, 11), PackedInt32Array(6, 13, 8), PackedInt32Array(8, 13, 10), PackedInt32Array(15, 14, 16), PackedInt32Array(16, 14, 17), PackedInt32Array(10, 13, 9), PackedInt32Array(19, 18, 20), PackedInt32Array(20, 18, 21), PackedInt32Array(21, 18, 22), PackedInt32Array(24, 23, 25), PackedInt32Array(25, 23, 26), PackedInt32Array(26, 23, 27), PackedInt32Array(28, 8, 29), PackedInt32Array(29, 8, 10), PackedInt32Array(11, 3, 30), PackedInt32Array(32, 31, 33), PackedInt32Array(33, 31, 27), PackedInt32Array(32, 33, 34), PackedInt32Array(34, 33, 27), PackedInt32Array(27, 31, 26), PackedInt32Array(14, 34, 27), PackedInt32Array(14, 27, 17), PackedInt32Array(17, 27, 22), PackedInt32Array(11, 0, 12), PackedInt32Array(35, 17, 22), PackedInt32Array(22, 36, 35), PackedInt32Array(22, 37, 36), PackedInt32Array(18, 37, 22), PackedInt32Array(30, 39, 11), PackedInt32Array(11, 39, 22), PackedInt32Array(22, 39, 38), PackedInt32Array(38, 39, 30), PackedInt32Array(28, 29, 40), PackedInt32Array(40, 29, 27), PackedInt32Array(27, 29, 10), PackedInt32Array(21, 22, 38), PackedInt32Array(27, 23, 40), PackedInt32Array(43, 51, 44), PackedInt32Array(44, 49, 45), PackedInt32Array(45, 49, 46), PackedInt32Array(46, 49, 41), PackedInt32Array(41, 49, 42), PackedInt32Array(42, 50, 47), PackedInt32Array(47, 50, 48), PackedInt32Array(48, 51, 43), PackedInt32Array(51, 49, 44), PackedInt32Array(49, 50, 42), PackedInt32Array(50, 51, 48), PackedInt32Array(51, 50, 49), PackedInt32Array(53, 52, 54), PackedInt32Array(54, 52, 55), PackedInt32Array(57, 56, 58), PackedInt32Array(58, 56, 59), PackedInt32Array(60, 55, 61), PackedInt32Array(61, 55, 59), PackedInt32Array(59, 56, 61), PackedInt32Array(60, 54, 55)]
+sample_partition_type = 2
+geometry_parsed_geometry_type = 0
+cell_size = 0.05
+cell_height = 0.05
+agent_height = 0.1
+agent_radius = 0.4
+agent_max_slope = 60.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x3q6y"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x3q6y"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_viof4"]
 resource_name = "colormap"
@@ -159,50 +175,62 @@ _data = {
 &"open-and-close": SubResource("Animation_gxqup")
 }
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_x3q6y"]
-
 [node name="Node3D" type="Node3D"]
 
-[node name="Player" parent="." instance=ExtResource("1_460s5")]
+[node name="player_tree" type="Node3D" parent="."]
+
+[node name="player" parent="player_tree" instance=ExtResource("1_460s5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.238445, 0)
 
 [node name="WorldEnvironment" parent="." instance=ExtResource("2_x3q6y")]
 
-[node name="crypt" type="StaticBody3D" parent="."]
+[node name="gameplay_elements" type="Node3D" parent="."]
+
+[node name="spawnerZombies" parent="gameplay_elements" instance=ExtResource("4_dvs6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.49301, 0.508462, -3.89469)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_lo7fj")
+
+[node name="map_elements" type="Node3D" parent="NavigationRegion3D"]
+
+[node name="ground" type="StaticBody3D" parent="NavigationRegion3D/map_elements"]
+transform = Transform3D(56.43, 0, 0, 0, 1, 0, 0, 0, 54.11, 0, -0.361789, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/map_elements/ground"]
+shape = SubResource("BoxShape3D_x3q6y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/map_elements/ground"]
+mesh = SubResource("BoxMesh_x3q6y")
+
+[node name="crypt" type="StaticBody3D" parent="NavigationRegion3D/map_elements"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.2738)
 
-[node name="crypt" type="MeshInstance3D" parent="crypt"]
-transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+[node name="crypt" type="MeshInstance3D" parent="NavigationRegion3D/map_elements/crypt"]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, -0.0345979, 0)
 mesh = SubResource("ArrayMesh_8k3mn")
 skeleton = NodePath("")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="crypt"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/map_elements/crypt"]
 transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_53cww")
 
-[node name="small_entrance" type="MeshInstance3D" parent="crypt"]
+[node name="small_entrance" type="MeshInstance3D" parent="NavigationRegion3D/map_elements/crypt"]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.279, 2.71102)
 mesh = SubResource("ArrayMesh_it017")
 skeleton = NodePath("")
 
-[node name="crypt-door2" type="Node3D" parent="crypt"]
+[node name="crypt-door2" type="Node3D" parent="NavigationRegion3D/map_elements/crypt"]
 transform = Transform3D(2.37, 0, 0, 0, 2.37, 0, 0, 0, 2.37, -0.486025, 1.19209e-07, 2.55527)
 
-[node name="crypt-door" type="Node3D" parent="crypt/crypt-door2"]
+[node name="crypt-door" type="Node3D" parent="NavigationRegion3D/map_elements/crypt/crypt-door2"]
 
-[node name="door" type="MeshInstance3D" parent="crypt/crypt-door2/crypt-door"]
+[node name="door" type="MeshInstance3D" parent="NavigationRegion3D/map_elements/crypt/crypt-door2/crypt-door"]
 transform = Transform3D(1, 0, -3.8754e-16, 0, 1, 0, 3.8754e-16, 0, 1, 0, 0, 0)
 mesh = SubResource("ArrayMesh_8a10k")
 skeleton = NodePath("")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="crypt/crypt-door2"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="NavigationRegion3D/map_elements/crypt/crypt-door2"]
 libraries = {
 &"": SubResource("AnimationLibrary_5wicv")
 }
-
-[node name="StaticBody3D" type="StaticBody3D" parent="."]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
-shape = SubResource("BoxShape3D_x3q6y")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]

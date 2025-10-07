@@ -14,6 +14,6 @@ sky = SubResource("Sky_0poj2")
 ambient_light_source = 3
 reflected_light_source = 2
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.04
+volumetric_fog_density = 0.1549
 volumetric_fog_albedo = Color(0.194349, 0.194349, 0.194349, 1)
 volumetric_fog_emission = Color(0.140447, 0.140447, 0.140447, 1)

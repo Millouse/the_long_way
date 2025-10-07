@@ -1,0 +1,50 @@
+[gd_scene load_steps=10 format=3 uid="uid://cgtryfxo0x4dw"]
+
+[ext_resource type="PackedScene" uid="uid://wkru2lcn1k1o" path="res://controllers/fps_controller.tscn" id="1_bng0x"]
+[ext_resource type="PackedScene" uid="uid://btv0a42cgxt8g" path="res://scenes/WE_test.tscn" id="1_ugnsh"]
+[ext_resource type="Texture2D" uid="uid://ypf70x40ovmc" path="res://textures/grid.jpg" id="2_bng0x"]
+[ext_resource type="PlaneMesh" uid="uid://cvgcv41djdjje" path="res://mesh/floor.tres" id="3_s7ao3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rfwyl"]
+albedo_texture = ExtResource("2_bng0x")
+uv1_scale = Vector3(10, 10, 10)
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i0q3y"]
+size = Vector3(1, 0.364014, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bng0x"]
+albedo_color = Color(0.161644, 0.374382, 0.35588, 1)
+albedo_texture = ExtResource("2_bng0x")
+uv1_scale = Vector3(5.9, 5.9, 5.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s7ao3"]
+material = SubResource("StandardMaterial3D_bng0x")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rfwyl"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("1_bng0x")]
+
+[node name="WorldEnvironment" parent="." instance=ExtResource("1_ugnsh")]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(149.112, 0, 0, 0, 1, 0, 0, 0, 147.479, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_rfwyl")
+mesh = ExtResource("3_s7ao3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D"]
+transform = Transform3D(2.02413, 0, 0, 0, 1.03294, 0, 0, 0, 2.05998, 0, -0.131106, 0)
+shape = SubResource("BoxShape3D_i0q3y")
+
+[node name="Cube_Test" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74248, -4.648)
+mesh = SubResource("BoxMesh_s7ao3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Test"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_Test/StaticBody3D"]
+shape = SubResource("BoxShape3D_rfwyl")

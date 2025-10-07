@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://bkh01tacni1bs"]
+
+[ext_resource type="Script" uid="uid://c64mi8bb5civs" path="res://scripts/spawner_zombies.gd" id="1_qhjp0"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_t22u5"]
+
+[node name="spawnerZombies" type="Node3D"]
+script = ExtResource("1_qhjp0")
+
+[node name="models" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="models"]
+mesh = SubResource("BoxMesh_t22u5")
+
+[node name="SpawnZombieTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="SpawnZombieTimer" to="." method="_on_spawn_zombie_timer_timeout"]
