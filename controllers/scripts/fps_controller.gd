@@ -60,7 +60,6 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-
 func _on_view_model_camera_fire_gun() -> void:
 	var space_state = camera_fps.get_world_3d().direct_space_state
 	var screen_center = get_viewport().size / 2
@@ -69,8 +68,12 @@ func _on_view_model_camera_fire_gun() -> void:
 	var query = PhysicsRayQueryParameters3D.create(origin, end)
 	query.collide_with_bodies = true
 	var result = space_state.intersect_ray(query)
-	print(result)
 	if result:
+		var hit_obj = result.get("collider")
+		if hit_obj.has_method("take_damage"):
+			hit_obj.take_damage(15)
+		
+		# spawn bullet for debug
 		var instancee = bullet_test.instantiate()
 		get_tree().root.add_child(instancee)
 		instancee.global_position = result.get("position")

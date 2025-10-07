@@ -76,9 +76,7 @@ jump={
 
 [layer_names]
 
-3d_physics/layer_1="environnement"
-3d_physics/layer_2="enemy"
-3d_physics/layer_3="player_fire"
+3d_physics/main_scene="uid://cgtryfxo0x4dw"
 
 [physics]
 
