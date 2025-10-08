@@ -9,5 +9,5 @@ material = SubResource("StandardMaterial3D_ysrml")
 [node name="Node3D" type="Node3D"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.620168, 0, 0, 0, 0.620168, 0, 0, 0, 0.620168, 0, 0, 0)
+transform = Transform3D(0.347811, 0, 0, 0, 0.347811, 0, 0, 0, 0.347811, 0, 0, 0)
 mesh = SubResource("SphereMesh_8dvgp")

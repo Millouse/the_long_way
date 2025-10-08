@@ -1,8 +1,10 @@
-[gd_scene load_steps=22 format=4 uid="uid://doj11imuh4f81"]
+[gd_scene load_steps=24 format=4 uid="uid://doj11imuh4f81"]
 
 [ext_resource type="PackedScene" uid="uid://wkru2lcn1k1o" path="res://controllers/fps_controller.tscn" id="1_460s5"]
 [ext_resource type="PackedScene" uid="uid://btv0a42cgxt8g" path="res://scenes/WE_test.tscn" id="2_x3q6y"]
+[ext_resource type="Script" uid="uid://cgj65x2ag2wxq" path="res://scripts/spawner_manager.gd" id="3_dvs6u"]
 [ext_resource type="PackedScene" uid="uid://bkh01tacni1bs" path="res://scenes/spawner_zombies.tscn" id="4_dvs6u"]
+[ext_resource type="Script" uid="uid://dqgy7ocn87bnd" path="res://scripts/round_system.gd" id="4_h05c4"]
 [ext_resource type="Texture2D" uid="uid://bls2b6c31x7qc" path="res://models/map_002/textures/colormap.png" id="4_lo7fj"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_lo7fj"]
@@ -181,12 +183,27 @@ transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0.2
 
 [node name="WorldEnvironment" parent="." instance=ExtResource("2_x3q6y")]
 
+[node name="roundSystem" type="Node3D" parent="."]
+script = ExtResource("4_h05c4")
+
 [node name="gameplay_elements" type="Node3D" parent="."]
 
-[node name="spawnerZombies" parent="gameplay_elements" instance=ExtResource("4_dvs6u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46594, 0.508462, 11.5983)
+[node name="SpawnerManager" type="Node3D" parent="gameplay_elements" node_paths=PackedStringArray("spawners")]
+script = ExtResource("3_dvs6u")
+spawners = [NodePath("spawnerZombies"), NodePath("spawnerZombies2"), NodePath("spawnerZombies3")]
+spawn_delay = 1.0
+
+[node name="spawnerZombies" parent="gameplay_elements/SpawnerManager" instance=ExtResource("4_dvs6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46594, 0.508462, 13.3937)
+
+[node name="spawnerZombies2" parent="gameplay_elements/SpawnerManager" instance=ExtResource("4_dvs6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2293, 0, 0.524115)
+
+[node name="spawnerZombies3" parent="gameplay_elements/SpawnerManager" instance=ExtResource("4_dvs6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.8239, 0.377713, -3.83093)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0287495, -0.010498, 0.0166092)
 navigation_mesh = SubResource("NavigationMesh_lo7fj")
 
 [node name="map_elements" type="Node3D" parent="NavigationRegion3D"]
@@ -231,3 +248,5 @@ skeleton = NodePath("")
 libraries = {
 &"": SubResource("AnimationLibrary_5wicv")
 }
+
+[connection signal="round_finished" from="roundSystem" to="gameplay_elements/SpawnerManager" method="_on_round_system_round_finished"]

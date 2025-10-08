@@ -10,6 +10,7 @@ var animationState = "none"
 var isAnimPlaying = false
 
 signal die
+signal zombie_died
 
 func _ready():
 	die.connect(died)
@@ -31,12 +32,10 @@ func _physics_process(_delta: float) -> void:
 	
 	velocity = direction * 5.0
 	move_and_slide()
-	look_at(Vector3(player.global_position.x, 1.5, player.global_position.z))
+	look_at(Vector3(player.global_position.x, 1, player.global_position.z))
 	
 	if not isAnimPlaying:
 		animation_player.play("Zombie_idle")
-	
-		
 
 func take_damage(damage) -> void:
 	health -= damage
@@ -44,5 +43,6 @@ func take_damage(damage) -> void:
 		emit_signal("die")
 
 func died() -> void:
+	emit_signal("zombie_died")
 	queue_free()
 	pass

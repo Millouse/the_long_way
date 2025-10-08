@@ -11,9 +11,3 @@ script = ExtResource("1_qhjp0")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="models"]
 mesh = SubResource("BoxMesh_t22u5")
-
-[node name="SpawnZombieTimer" type="Timer" parent="."]
-wait_time = 2.0
-autostart = true
-
-[connection signal="timeout" from="SpawnZombieTimer" to="." method="_on_spawn_zombie_timer_timeout"]
