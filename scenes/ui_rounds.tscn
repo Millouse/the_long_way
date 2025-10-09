@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://bwqjpgejwsfxe"]
+
+[ext_resource type="Script" uid="uid://dwtqw0fhph342" path="res://scripts/ui_rounds.gd" id="1_qnywa"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_h05c4"]
+font_size = 200
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1_qnywa")
+
+[node name="UI_text" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="roundsNumber" type="Label" parent="UI_text"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 799.0
+offset_right = 1175.0
+offset_bottom = 318.0
+grow_horizontal = 0
+text = "1"
+label_settings = SubResource("LabelSettings_h05c4")

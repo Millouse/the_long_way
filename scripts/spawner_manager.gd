@@ -19,7 +19,6 @@ func _on_round_start(nb_zombie) -> void:
 	await start_round(nb_zombie)
 
 func start_round(enemy_count: int):
-	current_round += 1
 	enemies_to_spawn = enemy_count
 	
 	print("Starting round %d with %d enemies" % [current_round, enemy_count])
@@ -44,12 +43,12 @@ func spawn_enemies_in_cycle(count: int):
 			spawner.spawn_zombie()
 			enemy_spawned.emit(spawner_index)
 			print("Spawned enemy %d/%d at spawner %d" % [i + 1, count, spawner_index])
-		
-		if i < count - 1:
-			await get_tree().create_timer(spawn_delay).timeout
-
+		print("-----------")
+		await get_tree().process_frame
+		#if i < count - 1:
+			#await get_tree().create_timer(spawn_delay).timeout
 
 func _on_round_system_round_finished(rounds) -> void:
 	print("round ended !")
-	await get_tree().create_timer(1.0).timeout
-	_on_round_start((rounds + 1) * 5)
+	await get_tree().create_timer(5.0).timeout
+	emit_signal("round_started", rounds)

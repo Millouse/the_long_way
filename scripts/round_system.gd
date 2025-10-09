@@ -4,8 +4,14 @@ signal round_started
 signal round_finished
 
 @onready var spawner_manager: Node3D = $"../gameplay_elements/SpawnerManager"
+@onready var rounds_number: Label = $"../UI/UI_text/roundsNumber"
 
-var rounds = 1
+@onready var rounds = 1:
+	set(round):
+		rounds = round
+		rounds_number.text = str(rounds)
+		zombie_left = round * 5
+
 var zombie_left = 5
 
 # Called when the node enters the scene tree for the first time.
@@ -17,15 +23,16 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func begin_round(roundss) -> void:
-	var nb_zomb_to_spawn = roundss * 5
-	zombie_left = nb_zomb_to_spawn
-	round_started.emit(nb_zomb_to_spawn)
+	rounds = roundss
+	round_started.emit(zombie_left)
 
 func _on_zombie_died() -> void:
 	zombie_left -= 1
 	print("zombie dead!, zombie left = ", zombie_left)
 	if zombie_left <= 0:
 		emit_signal("round_finished", rounds)
+		rounds = rounds + 1
+		print("ROUND ", rounds - 1, "FININSHED")
 
 func _on_round_started(round_num: int):
 	print("Round ", round_num, " begins!")
@@ -33,3 +40,6 @@ func _on_round_started(round_num: int):
 func _on_enemy_spawn(spawner_index: int):
 	pass
 	#print("Zombie spawned by spawner n°", spawner_index)
+	
+func get_rounds() -> int:
+	return rounds
