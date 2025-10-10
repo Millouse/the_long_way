@@ -6,8 +6,8 @@ extends CharacterBody3D
 var health = 10
 var player: Node3D
 
-var animationState = "none"
-var isAnimPlaying = false
+#var animationState = "none"
+#var isAnimPlaying = false
 
 signal die
 signal zombie_died
@@ -26,16 +26,19 @@ func _process(_delta):
 		navigation_agent_3d.set_target_position(player.global_position)
 		
 func _physics_process(_delta: float) -> void:
+	# get to next point (follow the player)
 	var destination = navigation_agent_3d.get_next_path_position()
 	var local_destination = destination - global_position
 	var direction = local_destination.normalized()
 	
 	velocity = direction * 5.0
 	move_and_slide()
-	look_at(Vector3(player.global_position.x, 1, player.global_position.z))
 	
-	if not isAnimPlaying:
-		animation_player.play("Zombie_idle")
+	# look at the player
+	look_at(Vector3(player.global_position.x, 1.5, player.global_position.z))
+	
+	#if not isAnimPlaying:
+		#animation_player.play("Zombie_idle")
 
 func take_damage(damage) -> void:
 	health -= damage
@@ -44,5 +47,6 @@ func take_damage(damage) -> void:
 
 func died() -> void:
 	emit_signal("zombie_died")
+	print("emitted zombie_died")
 	queue_free()
 	pass
